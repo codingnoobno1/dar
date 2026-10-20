@@ -112,6 +112,7 @@ export type Auction = {
     permit: boolean;
     terms: boolean;
   };
+  awardStatus: string;
 };
 
 export type Bid = {
@@ -146,6 +147,7 @@ export type CaseNeed = {
   title: string;
   detail: string;
   status: "missing" | "pending" | "completed";
+  response?: string;
 };
 
 export type SellerCase = {

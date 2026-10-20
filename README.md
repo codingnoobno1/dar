@@ -1,36 +1,44 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# dar — Dubai Property Auctions
 
-## Getting Started
+Demonstration of the dar buyer, seller and operator workflows. Listings, bids and case files are fictional. Integrations are simulated.
 
-First, run the development server:
+One process uses one database. `lib/db.ts` reads `DB_PROVIDER` and opens either SQL Server or MongoDB, never both.
+
+## Local SQL Server
+
+SQL Server Express is the localhost target. The app signs in with Windows authentication through ODBC Driver 17 and defaults to `localhost\SQLEXPRESS`. Leave `MSSQL_SERVER` unset unless the instance name is different.
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000. The first request creates the `dar` database and seeds it.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## MongoDB prototype
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+MongoDB is already available on this machine at `mongodb://127.0.0.1:27017`.
 
-## Learn More
+```bash
+npm run dev:mongo
+```
 
-To learn more about Next.js, take a look at the following resources:
+That command sets `DB_PROVIDER=mongodb` for the dev server. The SQL Server database is not opened.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Demo accounts
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Password for every account: `demo1234`. Optional verification code: `248103`.
 
-## Deploy on Vercel
+- Buyer: alex.chen@demo.com
+- Seller: seller@demo.com
+- Operator: operator@demo.com
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+The account menu can switch these demo roles. UAE Pass on the sign-in screen opens the buyer account.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Checks
+
+```bash
+npm run db:check
+npm run db:reseed
+```
+
+`db:reseed` clears and reloads the provider selected in `.env.local`.

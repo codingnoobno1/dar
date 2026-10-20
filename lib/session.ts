@@ -50,7 +50,7 @@ export async function getSession() {
 
 export async function requireSession() {
   const session = await getSession();
-  if (!session) redirect("/");
+  if (!session) redirect("/login");
   return session;
 }
 

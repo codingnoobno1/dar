@@ -4,11 +4,17 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "dev:mongo": "node scripts/dev-mongo.mjs",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "db:check": "tsx scripts/smoke.ts",
+    "db:reseed": "tsx scripts/smoke.ts --reseed"
   },
   "dependencies": {
+    "mongodb": "^7.7.0",
+    "msnodesqlv8": "^5.6.0",
+    "mssql": "^12.7.9",
     "next": "16.4.2",
     "react": "19.3.0",
     "react-dom": "19.3.0"
@@ -21,6 +27,7 @@
     "eslint": "^9",
     "eslint-config-next": "16.4.2",
     "tailwindcss": "^4",
+    "tsx": "^4.23.15",
     "typescript": "^5"
   }
 }

@@ -5,7 +5,6 @@ export type NavItem = { href: string; label: string };
 export function navFor(role: Role): NavItem[] {
   if (role === "seller") {
     return [
-      { href: "/dashboard", label: "Dashboard" },
       { href: "/seller/cases", label: "My Cases" },
       { href: "/seller/cases/new", label: "Create Case" },
       { href: "/marketplace", label: "Listings" },
@@ -19,7 +18,7 @@ export function navFor(role: Role): NavItem[] {
   }
   if (role === "operator") {
     return [
-      { href: "/dashboard", label: "Operations" },
+      { href: "/ops", label: "Operations" },
       { href: "/auctions", label: "Auctions" },
       { href: "/properties", label: "Properties" },
       { href: "/kyc/APP-00458", label: "KYC & AML" },
@@ -49,7 +48,7 @@ export function navFor(role: Role): NavItem[] {
 }
 
 export const SCREEN_INDEX: { n: string; title: string; href: string; role: string }[] = [
-  { n: "01", title: "Sign in, role and OTP", href: "/", role: "Public" },
+  { n: "01", title: "Sign in, role and OTP", href: "/login", role: "Public" },
   { n: "02", title: "Auction marketplace", href: "/marketplace", role: "Buyer" },
   { n: "03", title: "Property search", href: "/search", role: "Buyer" },
   { n: "04", title: "Bidder eligibility", href: "/auctions/auc-emirates/eligibility", role: "Buyer" },
